@@ -1,0 +1,34 @@
+@{
+    ViewBag.Title = "Hesap Ekle";
+    var masalar = ViewBag.Masalar as List<_241103050_alparslan_gülsever.Models.Masalar>;
+}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Yeni Hesap Ekle</h3>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Masa</label>
+                        <select name="masaId" class="form-select" required>
+                            <option value="">Masa Seçiniz</option>
+                            @foreach (var masa in masalar)
+                            {
+                                <option value="@masa.Id">@masa.MasaAdi</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Toplam Tutar (₺)</label>
+                        <input type="number" name="toplamTutar" class="form-control" step="0.01" min="0.01" required />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Ekle</button>
+                </form>
+                @if (ViewBag.Hata != null)
+                {
+                    <div class="alert alert-danger mt-3 text-center">@ViewBag.Hata</div>
+                }
+            </div>
+        </div>
+    </div>
+</div> 

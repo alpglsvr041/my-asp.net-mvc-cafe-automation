@@ -1,0 +1,28 @@
+@model _241103050_alparslan_gülsever.Models.Menuler
+@{
+    ViewBag.Title = "Ürün Güncelle";
+}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Ürün Güncelle</h3>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Ürün Adı</label>
+                        <input type="text" name="urunAdi" class="form-control" value="@Model.UrunAdi" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fiyat (₺)</label>
+                        <input type="number" name="fiyat" class="form-control" step="0.01" min="0.01" value="@Model.Fiyat" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Güncelle</button>
+                </form>
+                @if (ViewBag.Hata != null)
+                {
+                    <div class="alert alert-danger mt-3 text-center">@ViewBag.Hata</div>
+                }
+            </div>
+        </div>
+    </div>
+</div> 
